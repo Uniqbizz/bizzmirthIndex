@@ -1,22 +1,37 @@
-/* ===== Fade-in on scroll ===== */
+/* =====================================================
+   MOBILE MENU TOGGLE
+===================================================== */
 (function () {
-    const targets = [
-        '.hero-title', '.hero-icon', '.joined',
-        '.hero-desc', '.btn-book', '.tour-slider'
-    ];
-    const els = [];
-    targets.forEach((sel, i) => {
-        document.querySelectorAll(sel).forEach(el => {
-            el.classList.add('reveal');
-            el.style.transitionDelay = (i * 0.1) + 's';
-            els.push(el);
-        });
+    const btn = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.main-nav');
+
+    if (!btn || !nav) return;
+
+    btn.addEventListener('click', () => {
+        nav.classList.toggle('open');
+        btn.classList.toggle('open');
+    });
+})();
+
+
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
+(function () {
+    const els = document.querySelectorAll('.reveal');
+
+    els.forEach((el, i) => {
+        const delay = el.dataset.delay !== undefined
+            ? el.dataset.delay
+            : (i * 0.1).toFixed(1);
+        el.style.setProperty('--delay', delay + 's');
     });
 
     if (!('IntersectionObserver' in window)) {
         els.forEach(el => el.classList.add('in-view'));
         return;
     }
+
     const io = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -25,53 +40,109 @@
             }
         });
     }, { threshold: 0.15 });
+
     els.forEach(el => io.observe(el));
 })();
 
-/* ===== Tour slider: autoplay + infinite loop ===== */
+
+/* =====================================================
+   TOUR SLIDER: AUTOPLAY + LOOP + ACTIVE CARD
+===================================================== */
 (function () {
     const slider = document.querySelector('.tour-slider');
+
     if (!slider) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const originals = Array.from(slider.children);
+
+    // Clone cards so the loop looks endless
     originals.forEach(card => {
         const clone = card.cloneNode(true);
+        clone.classList.remove('active');
         clone.setAttribute('aria-hidden', 'true');
         clone.querySelectorAll('a').forEach(a => a.tabIndex = -1);
         slider.appendChild(clone);
     });
 
-    const GAP = 20;
     const DELAY = 3000;
-    const step = () => originals[0].offsetWidth + GAP;
+    const gap = () => parseFloat(getComputedStyle(slider).columnGap) || 20;
+    const step = () => originals[0].offsetWidth + gap();
     const loopWidth = () => step() * originals.length;
 
-    let timer = null;
-    const start = () => { stop(); timer = setInterval(() => {
-        slider.scrollBy({ left: step(), behavior: 'smooth' });
-    }, DELAY); };
-    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+        // The card at the left edge is the "active" one
+    let ticking = false;
+    let current = -1;
 
-    // When we reach the first clone, silently jump back to the real first card
+    const setActive = () => {
+        const cards = Array.from(slider.children);
+        const idx = Math.round(slider.scrollLeft / step());
+
+        if (idx !== current) {
+            current = idx;
+            cards.forEach((c, i) => c.classList.toggle('active', i === idx));
+        }
+        ticking = false;
+    };
+
     slider.addEventListener('scroll', () => {
+        // silent jump back when the cloned set is reached
         if (slider.scrollLeft >= loopWidth()) {
             slider.style.scrollSnapType = 'none';
             slider.scrollLeft -= loopWidth();
             slider.style.scrollSnapType = '';
         }
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(setActive);
+        }
     });
 
-    // Pause on hover / touch, resume afterwards
+    setActive();
+
+    // Autoplay (skipped for reduced-motion users)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let timer = null;
+
+    const stop = () => {
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+        }
+    };
+
+    const start = () => {
+        stop();
+        timer = setInterval(() => {
+            slider.scrollBy({ left: step(), behavior: 'smooth' });
+        }, DELAY);
+    };
+
     slider.addEventListener('mouseenter', stop);
     slider.addEventListener('mouseleave', start);
     slider.addEventListener('touchstart', stop, { passive: true });
     slider.addEventListener('touchend', () => setTimeout(start, 2000), { passive: true });
-
-    // Don't run while the tab is hidden
     document.addEventListener('visibilitychange', () => {
         document.hidden ? stop() : start();
     });
 
     start();
+})();
+
+
+/* =====================================================
+   SCROLL TO TOP BUTTON
+===================================================== */
+(function () {
+    const btn = document.querySelector('.scroll-top');
+
+    if (!btn) return;
+
+    window.addEventListener('scroll', () => {
+        btn.classList.toggle('show', window.scrollY > 300);
+    });
+
+    btn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 })();
