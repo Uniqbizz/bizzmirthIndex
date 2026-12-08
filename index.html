@@ -3,9 +3,206 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Document</title>
+        <title>Bizzmirth</title>
+        <link rel="stylesheet" href="assets/css/bizzmirthPage.css">
     </head>
     <body>
-        
+
+        <header id="masthead" class="site-header">
+
+            <!-- Top bar -->
+            <div class="topbar">
+                <div class="container topbar-inner">
+                    <ul class="topbar-contact">
+                        <li>📞 Call us: +1 (202) 555-0147</li>
+                        <li>✉️ support@example.com</li>
+                    </ul>
+
+                    <div class="topbar-rating">
+                        <span>4.9 stars on</span>
+                        <strong class="trustpilot">★ trustpilot</strong>
+                        <span>(309,614 reviews)</span>
+                    </div>
+
+                    <div class="topbar-tools">
+                        <span class="globe">🌐</span>
+                        <div class="dropdown">
+                            <a href="#">English ▾</a>
+                            <ul>
+                                <li><a href="#">France</a></li>
+                                <li><a href="#">Italia</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown">
+                            <a href="#">USD ▾</a>
+                            <ul>
+                                <li><a href="#">CNY</a></li>
+                                <li><a href="#">EURO</a></li>
+                            </ul>
+                        </div>
+                        <a href="#" class="icon-btn" aria-label="Search">🔍</a>
+                        <a href="#" class="icon-btn" aria-label="Account">👤</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main bar -->
+            <div class="mainbar">
+                <div class="container mainbar-inner">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/logo.svg" alt="Bizzmirth">
+                    </a>
+
+                    <nav class="main-nav" aria-label="Primary Navigation">
+                        <ul>
+                            <li><a href="index.html" class="active">Home</a></li>
+                            <li class="has-sub">
+                                <a href="#">Pages ▾</a>
+                                <ul class="sub-menu">
+                                    <li><a href="about.html">About us</a></li>
+                                    <li><a href="team.html">Our Team</a></li>
+                                    <li><a href="pricing.html">Pricing</a></li>
+                                    <li><a href="faqs.html">Faqs</a></li>
+                                    <li><a href="404.html">404 Error</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="destinations.html">Destinations</a></li>
+                            <li class="has-sub">
+                                <a href="#">Tours ▾</a>
+                                <ul class="sub-menu">
+                                    <li><a href="tours-01.html">Tours 01</a></li>
+                                    <li><a href="tours-02.html">Tours 02</a></li>
+                                    <li><a href="tours-03.html">Tours 03</a></li>
+                                    <li><a href="tour-single.html">Tour Single</a></li>
+                                </ul>
+                            </li>
+                            <li class="has-sub">
+                                <a href="#">Blog ▾</a>
+                                <ul class="sub-menu">
+                                    <li><a href="blog.html">Blog Right Sidebar</a></li>
+                                    <li><a href="blog-left.html">Blog Left Sidebar</a></li>
+                                    <li><a href="blog-single.html">Blog Single Post</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="contact.html">Contact us</a></li>
+                        </ul>
+                    </nav>
+
+                    <a href="contact.html" class="btn-touch">Get In Touch</a>
+
+                    <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.main-nav').classList.toggle('open')">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section Start -->
+        <section class="hero-cta">
+            <div class="container">
+
+                <h2 class="hero-title">let’s design your next luxury travel experience</h2>
+                <div class="hero-icon">✦</div>
+
+                <div class="hero-grid">
+
+                    <!-- Left: text -->
+                    <div class="hero-left">
+                        <div class="joined">
+                            <div class="avatars">
+                                <img src="assets/images/avatar-4.jpg" alt="">
+                                <img src="assets/images/avatar-1.jpg" alt="">
+                                <img src="assets/images/avatar-2.jpg" alt="">
+                                <img src="assets/images/avatar-3.jpg" alt="">
+                            </div>
+                            <div class="joined-text">
+                                <strong>50+</strong>
+                                <h5>people Joined</h5>
+                            </div>
+                        </div>
+
+                        <p class="hero-desc">
+                            Explore breathtaking volcanic landscapes, golden skies, and timeless
+                            beauty with expertly guided Mount Bromo journeys.
+                        </p>
+
+                        <a href="contact.html" class="btn-book">Book Now →</a>
+                    </div>
+
+                    <!-- Right: tour cards -->
+                    <div class="tour-slider">
+
+                        <article class="tour-card">
+                            <a href="tour-single.html" class="tour-img">
+                                <img src="assets/images/tour-9.jpg" alt="Kyoto Zen & Cherry Blossom Trail">
+                            </a>
+                            <div class="tour-body">
+                                <div>
+                                    <h3><a href="tour-single.html">Kyoto Zen &amp; Cherry Blossom Trail</a></h3>
+                                    <span class="tour-type">☂ Cruises</span>
+                                </div>
+                                <a href="tour-single.html" class="tour-arrow" aria-label="Read more">→</a>
+                            </div>
+                        </article>
+
+                        <article class="tour-card">
+                            <a href="tour-single.html" class="tour-img">
+                                <img src="assets/images/tour-3.jpg" alt="Canadian Lake & Mountain Escape">
+                            </a>
+                            <div class="tour-body">
+                                <div>
+                                    <h3><a href="tour-single.html">Canadian Lake &amp; Mountain Escape</a></h3>
+                                    <span class="tour-type">☂ City Tours</span>
+                                </div>
+                                <a href="tour-single.html" class="tour-arrow" aria-label="Read more">→</a>
+                            </div>
+                        </article>
+
+                        <article class="tour-card">
+                            <a href="tour-single.html" class="tour-img">
+                                <img src="assets/images/tour-1.jpg" alt="Alaska Rafting on the Tatshenshini River">
+                            </a>
+                            <div class="tour-body">
+                                <div>
+                                    <h3><a href="tour-single.html">Alaska Rafting on the Tatshenshini River</a></h3>
+                                    <span class="tour-type">☂ Hiking</span>
+                                </div>
+                                <a href="tour-single.html" class="tour-arrow" aria-label="Read more">→</a>
+                            </div>
+                        </article>
+
+                        <article class="tour-card">
+                            <a href="tour-single.html" class="tour-img">
+                                <img src="assets/images/tour-16.jpg" alt="Serengeti Big Five Safari">
+                            </a>
+                            <div class="tour-body">
+                                <div>
+                                    <h3><a href="tour-single.html">Serengeti Big Five Safari</a></h3>
+                                    <span class="tour-type">☂ Historical</span>
+                                </div>
+                                <a href="tour-single.html" class="tour-arrow" aria-label="Read more">→</a>
+                            </div>
+                        </article>
+
+                        <article class="tour-card">
+                            <a href="tour-single.html" class="tour-img">
+                                <img src="assets/images/tour-12.jpg" alt="Northern Lights & Icelandic Wonders">
+                            </a>
+                            <div class="tour-body">
+                                <div>
+                                    <h3><a href="tour-single.html">Northern Lights &amp; Icelandic Wonders</a></h3>
+                                    <span class="tour-type">☂ Museum Tours</span>
+                                </div>
+                                <a href="tour-single.html" class="tour-arrow" aria-label="Read more">→</a>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Hero Section End -->
+
+        <script src="assets/js/bizzmirth.js"></script>
     </body>
 </html>

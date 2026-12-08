@@ -1,0 +1,163 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Inter", Arial, sans-serif; color: #1a1a1a; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+.container { max-width: 1320px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- Top bar ---------- */
+.topbar { background: #0f2a43; color: #fff; font-size: 14px; }
+.topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; min-height: 44px;
+}
+.topbar-contact { display: flex; gap: 24px; }
+.topbar-rating { display: flex; align-items: center; gap: 8px; }
+.trustpilot { color: #00b67a; text-transform: lowercase; }
+.topbar-tools { display: flex; align-items: center; gap: 16px; }
+.icon-btn { font-size: 15px; }
+
+/* ---------- Dropdowns (shared) ---------- */
+.dropdown, .has-sub { position: relative; }
+.dropdown > ul, .sub-menu {
+    position: absolute; top: 100%; left: 0; min-width: 160px;
+    background: #fff; color: #1a1a1a; border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.12);
+    opacity: 0; visibility: hidden; transform: translateY(10px);
+    transition: .25s; z-index: 100;
+}
+.dropdown:hover > ul, .has-sub:hover > .sub-menu {
+    opacity: 1; visibility: visible; transform: translateY(0);
+}
+.dropdown > ul a, .sub-menu a { display: block; padding: 10px 15px; font-size: 14px; }
+.dropdown > ul a:hover, .sub-menu a:hover { color: #ff6a3d; }
+
+/* ---------- Main bar ---------- */
+.mainbar { background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.06); position: sticky; top: 0; z-index: 99; }
+.mainbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; min-height: 84px; }
+.logo img { height: 40px; width: auto; display: block; }
+
+.main-nav > ul { display: flex; gap: 6px; }
+.main-nav > ul > li > a { display: block; padding: 15px 16px; font-weight: 500; transition: color .2s; }
+.main-nav > ul > li > a:hover,
+.main-nav > ul > li > a.active { color: #ff6a3d; }
+
+.btn-touch {
+    background: #ff6a3d; color: #fff; padding: 14px 28px;
+    border-radius: 50px; font-weight: 600; transition: background .25s, transform .25s;
+}
+.btn-touch:hover { background: #0f2a43; transform: translateY(-2px); }
+
+/* ---------- Mobile toggle ---------- */
+.menu-toggle { display: none; background: none; border: 0; cursor: pointer; }
+.menu-toggle span { display: block; width: 26px; height: 2px; background: #1a1a1a; margin: 6px 0; }
+
+/* ---------- Hero / CTA section ---------- */
+.hero-cta { padding: 90px 0; background: #f4f7fa; overflow: hidden; }
+
+.hero-title {
+    max-width: 620px; font-size: 48px; line-height: 1.15;
+    text-transform: capitalize; color: #0f2a43;
+}
+.hero-icon { font-size: 32px; color: #ff6a3d; margin: 20px 0 40px; }
+
+.hero-grid {
+    display: grid; grid-template-columns: 340px 1fr;
+    gap: 40px; align-items: center;
+}
+
+/* Left column */
+.joined { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+.avatars { display: flex; }
+.avatars img {
+    width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
+    border: 2px solid #fff; margin-left: -12px;
+}
+.avatars img:first-child { margin-left: 0; }
+.joined-text { display: flex; align-items: baseline; gap: 6px; }
+.joined-text strong { font-size: 24px; color: #0f2a43; }
+.joined-text h5 { font-size: 14px; font-weight: 500; text-transform: capitalize; }
+
+.hero-desc { color: #5b6773; line-height: 1.7; margin-bottom: 28px; }
+
+.btn-book {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #ff6a3d; color: #fff; padding: 14px 30px;
+    border-radius: 50px; font-weight: 600; transition: .25s;
+}
+.btn-book:hover { background: #0f2a43; transform: translateY(-2px); }
+
+/* Tour slider (CSS scroll-snap) */
+.tour-slider {
+    display: flex; gap: 20px; overflow-x: auto;
+    scroll-snap-type: x mandatory; padding-bottom: 12px;
+    margin-right: calc(-1 * (100vw - 100%) / 2); /* bleed off the right edge */
+    scrollbar-width: none;
+}
+.tour-slider::-webkit-scrollbar { display: none; }
+
+.tour-card {
+    flex: 0 0 288px; scroll-snap-align: start;
+    background: #fff; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15,42,67,.08); transition: transform .3s;
+}
+.tour-card:hover { transform: translateY(-6px); }
+
+.tour-img { display: block; overflow: hidden; }
+.tour-img img {
+    width: 100%; height: 340px; object-fit: cover; display: block;
+    transition: transform .5s;
+}
+.tour-card:hover .tour-img img { transform: scale(1.06); }
+
+.tour-body {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 18px 20px;
+}
+.tour-body h3 { font-size: 17px; line-height: 1.3; margin-bottom: 8px; }
+.tour-body h3 a:hover { color: #ff6a3d; }
+.tour-type { font-size: 13px; color: #5b6773; }
+.tour-arrow {
+    flex: 0 0 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: #f4f7fa; transition: .25s;
+}
+.tour-arrow:hover { background: #ff6a3d; color: #fff; }
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+@media (max-width: 1024px) {
+    .topbar-contact, .topbar-rating { display: none; }
+    .topbar-inner { justify-content: flex-end; }
+    .btn-touch { display: none; }
+    .menu-toggle { display: block; }
+    .main-nav {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: #fff; box-shadow: 0 10px 20px rgba(0,0,0,.08);
+    }
+    .main-nav.open { display: block; }
+    .main-nav > ul { flex-direction: column; padding: 10px 20px; }
+    .sub-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; padding-left: 15px; }
+    .hero-title { font-size: 36px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .tour-slider { margin-right: 0; }
+}
+@media (max-width: 600px) {
+    .hero-cta { padding: 60px 0; }
+    .hero-title { font-size: 30px; }
+    .tour-card { flex-basis: 240px; }
+    .tour-img img { height: 280px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+}
