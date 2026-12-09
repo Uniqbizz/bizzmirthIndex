@@ -63,74 +63,65 @@ img {
     gap: 24px;
 }
 
-.topbar-rating {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.trustpilot {
-    color: #00b67a;
-    text-transform: lowercase;
-}
-
-.topbar-tools {
+/* ---------- Social links (top bar) ---------- */
+.topbar-social {
     display: flex;
     align-items: center;
     gap: 16px;
 }
 
-.icon-btn {
-    font-size: 15px;
-    transition: transform 0.25s;
+.topbar-social span {
+    margin-right: 4px;
 }
 
-.icon-btn:hover {
-    transform: scale(1.2);
+.topbar-social a {
+    display: grid;
+    place-items: center;
+    transition: color 0.25s, transform 0.25s;
 }
 
-/* ---------- Dropdowns (shared) ---------- */
-.dropdown,
-.has-sub {
-    position: relative;
-}
-
-.dropdown > ul,
-.sub-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    min-width: 170px;
-    background: #fff;
-    color: #1a1a1a;
-    border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
-    transition: 0.25s;
-    z-index: 100;
-}
-
-.dropdown:hover > ul,
-.has-sub:hover > .sub-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-.dropdown > ul a,
-.sub-menu a {
-    display: block;
-    padding: 10px 15px;
-    font-size: 14px;
-}
-
-.dropdown > ul a:hover,
-.sub-menu a:hover {
+.topbar-social a:hover {
     color: #ff6a3d;
-    padding-left: 20px;
-    transition: 0.2s;
+    transform: translateY(-2px);
+}
+
+.topbar-social svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+/* ---------- Search (top bar) ---------- */
+.topbar-tools {
+    display: flex;
+    align-items: center;
+}
+
+.search-btn {
+    display: grid;
+    place-items: center;
+    padding: 0 0 0 28px;
+    margin-left: 28px;
+    border-left: 1px solid rgba(255, 255, 255, 0.35); /* the vertical divider */
+    height: 22px;
+    transition: color 0.25s, transform 0.25s;
+}
+
+.search-btn:hover {
+    color: #ff6a3d;
+    transform: scale(1.1);
+}
+
+.search-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
 }
 
 /* ---------- Main bar ---------- */
@@ -151,7 +142,7 @@ img {
 
 .logo img {
     height: 60px;
-    width: 100px;
+    width: auto;
     display: block;
 }
 
@@ -514,6 +505,96 @@ img {
     stroke: #fff;
 }
 
+/* =====================================================
+   FEATURES (Celebrating 40 Years)
+===================================================== */
+.features {
+    padding: 80px 0;
+    background: #faf9f6;
+}
+
+.features-inner {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 50px;
+    align-items: start;
+}
+
+/* ---------- Left ---------- */
+.features-sub {
+    display: block;
+    margin-bottom: 26px;
+    font-family: "Caveat", cursive;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--orange);
+}
+
+.features-title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.1;
+    color: #151c2c;
+    text-transform: capitalize;
+}
+
+.features-icon {
+    display: block;
+    width: 28px;
+    height: 34px;
+    margin-top: 40px;
+    fill: #151c2c;
+    stroke: #151c2c;
+}
+
+/* ---------- Cards ---------- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    padding: 28px 28px 32px;
+    border: 1px solid #e6e3dc;
+    border-radius: 10px;
+    background: transparent;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    border-color: transparent;
+    box-shadow: 0 14px 34px rgba(21, 28, 44, 0.08);
+}
+
+.feature-icon {
+    display: block;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 26px;
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.feature-card h3 {
+    margin-bottom: 44px;
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 28px;
+    color: #151c2c;
+}
+
+.feature-card p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #6b7280;
+}
+
 
 /* =====================================================
    ANIMATIONS
@@ -623,8 +704,7 @@ img {
    RESPONSIVE
 ===================================================== */
 @media (max-width: 1024px) {
-    .topbar-contact,
-    .topbar-rating {
+    .topbar-contact {
         display: none;
     }
 
@@ -693,6 +773,18 @@ img {
         font-size: 20px;
         padding-right: 40px;
     }
+    .features {
+        padding: 60px 0;
+    }
+
+    .features-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 36px;
+    }
+
+    .features-title {
+        font-size: 34px;
+    }
 }
 
 @media (max-width: 600px) {
@@ -730,6 +822,17 @@ img {
     .ticker-item {
         font-size: 18px;
         gap: 14px;
+    }
+    .features-title {
+        font-size: 26px;
+    }
+
+    .features-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .feature-card h3 {
+        margin-bottom: 20px;
     }
 }
 
