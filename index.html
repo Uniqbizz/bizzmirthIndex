@@ -3,9 +3,513 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Document</title>
+        <title>Bizzmirth</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Oranienbaum&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Manrope:wght@400;500;600&family=Oranienbaum&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="assets/css/bizzmirthPage.css">
     </head>
     <body>
-        
+        <!-- ================= HEADER ================= -->
+        <header id="masthead" class="site-header">
+            <!-- Top bar -->
+            <div class="topbar">
+                <div class="container topbar-inner">
+                    <ul class="topbar-contact">
+                        <li>📞 Call us: +91 8010892265 / 8080785714</li>
+                        <li>✉️ support@bizzmirth.com</li>
+                    </ul>
+                    <div class="topbar-social">
+                        <span>Follow Us:</span>
+
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                            </svg>
+                        </a>
+
+                        <a href="#" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                            </svg>
+                        </a>
+
+                        <a href="#" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                                <rect x="2" y="9" width="4" height="12"/>
+                                <circle cx="4" cy="4" r="2"/>
+                            </svg>
+                        </a>
+
+                        <a href="#" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+                                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="topbar-tools">
+                        <a href="#" class="search-btn" aria-label="Search">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main bar -->
+            <div class="mainbar">
+                <div class="container mainbar-inner">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/bizzmirthLogo.png" alt="Bizzmirth">
+                    </a>
+
+                    <nav class="main-nav" aria-label="Primary Navigation">
+                        <ul>
+                            <li>
+                                <a href="index.html" class="active">Home</a>
+                            </li>
+                            <li>
+                                <a href="#about">About Us</a>
+                            </li>
+                            <li>
+                                <a href="#services">Our Services</a>
+                            </li>
+                            <li>
+                                <a href="#why-bizzmirth">Why Bizzmirth</a>
+                            </li>
+                            <li>
+                                <a href="contact.html">Contact us</a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <a href="contact.html" class="btn-touch">Get In Touch</a>
+
+                    <button class="menu-toggle" aria-label="Menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================= HERO ================= -->
+        <section class="hero-cta">
+            <div class="container">
+                <h2 class="hero-title reveal" data-anim="scale">Your World of Travel, Thoughtfully Designed</h2>
+                <svg class="hero-icon reveal" data-anim="scale" data-delay="0.2" viewBox="0 0 34 40" aria-hidden="true">
+                    <path d="M17 26C9 25 4 19 3 10c9 1 14 7 14 16z" fill="#fff"/>
+                    <path d="M17 26c8-1 13-7 14-16-9 1-14 7-14 16z" fill="#fff"/>
+                    <path d="M17 16c-3-4-3-9 0-14 3 5 3 10 0 14z" fill="#fff"/>
+                    <path d="M17 38V18" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div class="hero-grid">
+                    <!-- Left -->
+                    <div class="hero-left">
+                        <div class="joined reveal" data-anim="right">
+                            <div class="avatars">
+                                <img src="assets/images/avatars/avatar-1.jpg" alt="">
+                                <img src="assets/images/avatars/avatar-2.jpg" alt="">
+                                <img src="assets/images/avatars/avatar-3.jpg" alt="">
+                                <img src="assets/images/avatars/avatar-4.jpg" alt="">
+                                <span class="avatar-count">50+</span>
+                            </div>
+                            <h5 class="joined-text">Happy Travellers</h5>
+                        </div>
+                        <p class="hero-desc reveal" data-anim="right" data-delay="0.4">
+                            From serene escapes to vibrant getaways, we create travel experiences that are thoughtful, convenient and memorable
+                        </p>
+                        <a href="contact.html" class="btn-book reveal" data-anim="right" data-delay="0.6">
+                            Get in Touch <span class="btn-arrow">»→</span>
+                        </a>
+                    </div>
+
+                    <!-- Right: tour cards -->
+                    <div class="tour-slider reveal" data-anim="speed" data-delay="0.5">
+                        <article class="tour-card active">
+                            <a href="tour-single.html" class="tour-img">
+                                <img src="assets/images/tour-1.jpg" alt="The Future of Travel: How Technology Is Transforming the Holiday Booking Experience">
+                            </a>
+                            <div class="tour-body">
+                                <div>
+                                    <h3><a href="tour-single.html">The Future of Travel: How Technology Is Transforming the Holiday Booking Experience</a></h3>
+                                    <!-- <span class="tour-type">Hiking</span> -->
+                                </div>
+                                <a href="tour-single.html" class="tour-arrow" aria-label="Read more">→</a>
+                            </div>
+                        </article>
+                        <article class="tour-card">
+                            <a href="tour-single.html" class="tour-img">
+                                <img src="assets/images/tour-16.jpg" alt="One Travel Ecosystem, Multiple Possibilities: Connecting Customers, Travel Consultants and Technology">
+                            </a>
+                            <div class="tour-body">
+                                <div>
+                                    <h3><a href="tour-single.html">One Travel Ecosystem, Multiple Possibilities: Connecting Customers, Travel Consultants and Technology</a></h3>
+                                    <!-- <span class="tour-type">Historical</span> -->
+                                </div>
+                                <a href="tour-single.html" class="tour-arrow" aria-label="Read more">→</a>
+                            </div>
+                        </article>
+                        <article class="tour-card">
+                            <a href="tour-single.html" class="tour-img">
+                                <img src="assets/images/tour-12.jpg" alt="Why Booking Your Holiday with a Trusted Travel Company Makes All the Difference">
+                            </a>
+                            <div class="tour-body">
+                                <div>
+                                    <h3><a href="tour-single.html">Why Booking Your Holiday with a Trusted Travel Company Makes All the Difference</a></h3>
+                                    <!-- <span class="tour-type">Museum Tours</span> -->
+                                </div>
+                                <a href="tour-single.html" class="tour-arrow" aria-label="Read more">→</a>
+                            </div>
+                        </article>
+                        <article class="tour-card">
+                            <a href="tour-single.html" class="tour-img">
+                                <img src="assets/images/tour-9.jpg" alt="From Dream to Destination: How to Plan a Hassle-Free Holiday with Bizzmirth Holidays">
+                            </a>
+                            <div class="tour-body">
+                                <div>
+                                    <h3><a href="tour-single.html">From Dream to Destination: How to Plan a Hassle-Free Holiday with Bizzmirth Holidays</a></h3>
+                                    <!-- <span class="tour-type">Cruises</span> -->
+                                </div>
+                                <a href="tour-single.html" class="tour-arrow" aria-label="Read more">→</a>
+                            </div>
+                        </article>
+                        <article class="tour-card">
+                            <a href="tour-single.html" class="tour-img">
+                                <img src="assets/images/tour-3.jpg" alt="Top 10 International Destinations to Visit in 2027 for an Unforgettable Holiday">
+                            </a>
+                            <div class="tour-body">
+                                <div>
+                                    <h3><a href="tour-single.html">Top 10 International Destinations to Visit in 2027 for an Unforgettable Holiday</a></h3>
+                                    <!-- <span class="tour-type">City Tours</span> -->
+                                </div>
+                                <a href="tour-single.html" class="tour-arrow" aria-label="Read more">→</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ================= TICKER ================= -->
+        <section class="ticker" data-anim="up" aria-label="Highlights">
+            <div class="ticker-track">
+
+                <!-- Group 1 -->
+                <div class="ticker-group">
+                    <div class="ticker-item">
+                        <svg class="ticker-icon" viewBox="0 0 34 40" aria-hidden="true">
+                            <path d="M17 26C9 25 4 19 3 10c9 1 14 7 14 16z"/>
+                            <path d="M17 26c8-1 13-7 14-16-9 1-14 7-14 16z"/>
+                            <path d="M17 16c-3-4-3-9 0-14 3 5 3 10 0 14z"/>
+                            <path d="M17 38V18" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Holiday Solutions for Every Traveller</span>
+                    </div>
+                    <div class="ticker-item">
+                        <svg class="ticker-icon" viewBox="0 0 34 40" aria-hidden="true">
+                            <path d="M17 26C9 25 4 19 3 10c9 1 14 7 14 16z"/>
+                            <path d="M17 26c8-1 13-7 14-16-9 1-14 7-14 16z"/>
+                            <path d="M17 16c-3-4-3-9 0-14 3 5 3 10 0 14z"/>
+                            <path d="M17 38V18" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Domestic & International Holidays</span>
+                    </div>
+                    <div class="ticker-item">
+                        <svg class="ticker-icon" viewBox="0 0 34 40" aria-hidden="true">
+                            <path d="M17 26C9 25 4 19 3 10c9 1 14 7 14 16z"/>
+                            <path d="M17 26c8-1 13-7 14-16-9 1-14 7-14 16z"/>
+                            <path d="M17 16c-3-4-3-9 0-14 3 5 3 10 0 14z"/>
+                            <path d="M17 38V18" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Growing Travel Partner Network</span>
+                    </div>
+                    <div class="ticker-item">
+                        <svg class="ticker-icon" viewBox="0 0 34 40" aria-hidden="true">
+                            <path d="M17 26C9 25 4 19 3 10c9 1 14 7 14 16z"/>
+                            <path d="M17 26c8-1 13-7 14-16-9 1-14 7-14 16z"/>
+                            <path d="M17 16c-3-4-3-9 0-14 3 5 3 10 0 14z"/>
+                            <path d="M17 38V18" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Technology-Enabled Travel Services</span>
+                    </div>
+                    <div class="ticker-item">
+                        <svg class="ticker-icon" viewBox="0 0 34 40" aria-hidden="true">
+                            <path d="M17 26C9 25 4 19 3 10c9 1 14 7 14 16z"/>
+                            <path d="M17 26c8-1 13-7 14-16-9 1-14 7-14 16z"/>
+                            <path d="M17 16c-3-4-3-9 0-14 3 5 3 10 0 14z"/>
+                            <path d="M17 38V18" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Framily, Group & Corporate Travel</span>
+                    </div>
+                    <div class="ticker-item">
+                        <svg class="ticker-icon" viewBox="0 0 34 40" aria-hidden="true">
+                            <path d="M17 26C9 25 4 19 3 10c9 1 14 7 14 16z"/>
+                            <path d="M17 26c8-1 13-7 14-16-9 1-14 7-14 16z"/>
+                            <path d="M17 16c-3-4-3-9 0-14 3 5 3 10 0 14z"/>
+                            <path d="M17 38V18" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Exclusive Membership Benefits</span>
+                    </div>
+                </div>
+
+                <!-- Group 2: exact copy of Group 1 (for the seamless loop) -->
+                <div class="ticker-group" aria-hidden="true">
+                    <div class="ticker-item">
+                        <svg class="ticker-icon" viewBox="0 0 34 40">
+                            <path d="M17 26C9 25 4 19 3 10c9 1 14 7 14 16z"/>
+                            <path d="M17 26c8-1 13-7 14-16-9 1-14 7-14 16z"/>
+                            <path d="M17 16c-3-4-3-9 0-14 3 5 3 10 0 14z"/>
+                            <path d="M17 38V18" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Holiday Solutions for Every Traveller</span>
+                    </div>
+                    <div class="ticker-item">
+                        <svg class="ticker-icon" viewBox="0 0 34 40">
+                            <path d="M17 26C9 25 4 19 3 10c9 1 14 7 14 16z"/>
+                            <path d="M17 26c8-1 13-7 14-16-9 1-14 7-14 16z"/>
+                            <path d="M17 16c-3-4-3-9 0-14 3 5 3 10 0 14z"/>
+                            <path d="M17 38V18" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Domestic & International Holidays</span>
+                    </div>
+                    <div class="ticker-item">
+                        <svg class="ticker-icon" viewBox="0 0 34 40">
+                            <path d="M17 26C9 25 4 19 3 10c9 1 14 7 14 16z"/>
+                            <path d="M17 26c8-1 13-7 14-16-9 1-14 7-14 16z"/>
+                            <path d="M17 16c-3-4-3-9 0-14 3 5 3 10 0 14z"/>
+                            <path d="M17 38V18" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Growing Travel Partner Network</span>
+                    </div>
+                    <div class="ticker-item">
+                        <svg class="ticker-icon" viewBox="0 0 34 40">
+                            <path d="M17 26C9 25 4 19 3 10c9 1 14 7 14 16z"/>
+                            <path d="M17 26c8-1 13-7 14-16-9 1-14 7-14 16z"/>
+                            <path d="M17 16c-3-4-3-9 0-14 3 5 3 10 0 14z"/>
+                            <path d="M17 38V18" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Technology-Enabled Travel Services</span>
+                    </div>
+                    <div class="ticker-item">
+                        <svg class="ticker-icon" viewBox="0 0 34 40">
+                            <path d="M17 26C9 25 4 19 3 10c9 1 14 7 14 16z"/>
+                            <path d="M17 26c8-1 13-7 14-16-9 1-14 7-14 16z"/>
+                            <path d="M17 16c-3-4-3-9 0-14 3 5 3 10 0 14z"/>
+                            <path d="M17 38V18" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Framily, Group & Corporate Travel</span>
+                    </div>
+                    <div class="ticker-item">
+                        <svg class="ticker-icon" viewBox="0 0 34 40">
+                            <path d="M17 26C9 25 4 19 3 10c9 1 14 7 14 16z"/>
+                            <path d="M17 26c8-1 13-7 14-16-9 1-14 7-14 16z"/>
+                            <path d="M17 16c-3-4-3-9 0-14 3 5 3 10 0 14z"/>
+                            <path d="M17 38V18" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Exclusive Membership Benefits</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <!-- ================= ABOUT / FEATURES ================= -->
+        <section class="features">
+            <div class="container features-inner">
+
+                <!-- Left -->
+                <div class="features-intro reveal" data-anim="up">
+                    <span class="features-sub">Travel Your Way</span>
+                    <h2 class="features-title">Creating Memorable Travel Experiences Since 2019</h2>
+                    <svg class="features-icon" viewBox="0 0 34 40" aria-hidden="true">
+                        <path d="M17 26C9 25 4 19 3 10c9 1 14 7 14 16z"/>
+                        <path d="M17 26c8-1 13-7 14-16-9 1-14 7-14 16z"/>
+                        <path d="M17 16c-3-4-3-9 0-14 3 5 3 10 0 14z"/>
+                        <path d="M17 38V18" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- Right: cards -->
+                <div class="features-grid">
+
+                    <article class="feature-card reveal" data-anim="up" data-delay="0.2">
+                        <svg class="feature-icon" viewBox="0 0 48 48" aria-hidden="true">
+                            <path d="M24 5l14 6v11c0 9-6 16-14 20-8-4-14-11-14-20V11z"/>
+                            <path d="M18 23l5 5 8-9"/>
+                        </svg>
+                        <h3>Trusted</h3>
+                        <p>Over 5,000 customers served through our travel services since 2019.</p>
+                    </article>
+
+                    <article class="feature-card reveal" data-anim="up" data-delay="0.4">
+                        <svg class="feature-icon" viewBox="0 0 48 48" aria-hidden="true">
+                            <circle cx="24" cy="24" r="19"/>
+                            <path d="M10 16c4 1 7 0 9-3s5-3 7-1-1 5-4 6-3 4-1 6 6 1 8 4"/>
+                            <path d="M30 40c0-4 3-6 6-7s5-4 5-7"/>
+                        </svg>
+                        <h3>Personalized</h3>
+                        <p>Thoughtfully planned domestic and international holiday experiences.</p>
+                    </article>
+
+                    <article class="feature-card reveal" data-anim="up" data-delay="0.6">
+                        <svg class="feature-icon" viewBox="0 0 48 48" aria-hidden="true">
+                            <path d="M24 10c8 0 14 6 14 14s-6 14-14 14S10 32 10 24"/>
+                            <path d="M10 24c0-5 2-9 6-12"/>
+                            <path d="M13 8l3 4-4 2"/>
+                            <path d="M35 40l-3-4 4-2"/>
+                            <path d="M18 31c0-8 5-13 13-14-1 8-5 13-13 14z"/>
+                            <path d="M18 31l7-7"/>
+                        </svg>
+                        <h3>Connected</h3>
+                        <p>Building a growing network of travel consultants and business partners.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+        <!-- ================= ABOUT / PLAN YOUR TRIP ================= -->
+        <section class="about">
+            <div class="container about-inner">
+
+                <!-- Left: images -->
+                <div class="about-images">
+                    <div class="about-tall reveal" data-anim="right">
+                        <img src="assets/images/plans/about-banner-1.jpg" alt="Hiker overlooking snowy mountains">
+                    </div>
+
+                    <div class="about-side">
+                        <div class="about-img about-img-top reveal" data-anim="down" data-delay="0.2">
+                            <img src="assets/images/plans/about-banner-2.jpg" alt="Family watching the sunset from a mountain">
+                        </div>
+                        <div class="about-img about-img-bottom reveal" data-anim="up" data-delay="0.4">
+                            <img src="assets/images/plans/about-banner-3.jpg" alt="Hikers crossing desert dunes">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: text -->
+                <div class="about-content">
+                    <span class="about-sub reveal" data-anim="left">Let’s Go Together</span>
+
+                    <h2 class="about-title reveal" data-anim="left" data-delay="0.1">
+                        Plan Your Next Holiday <br> With Bizzmirth Holidays
+                    </h2>
+
+                    <svg class="about-icon reveal" data-anim="left" data-delay="0.2" viewBox="0 0 34 40" aria-hidden="true">
+                        <path d="M17 26C9 25 4 19 3 10c9 1 14 7 14 16z"/>
+                        <path d="M17 26c8-1 13-7 14-16-9 1-14 7-14 16z"/>
+                        <path d="M17 16c-3-4-3-9 0-14 3 5 3 10 0 14z"/>
+                        <path d="M17 38V18" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+
+                    <p class="about-text reveal" data-anim="left" data-delay="0.3">
+                        From quick getaways to dream international holidays, 
+                        we design thoughtful travel experiences for every kind of 
+                        traveller - families, groups, couples and corporates.
+                    </p>
+
+                    <div class="about-point reveal" data-anim="left" data-delay="0.4">
+                        <h3>Curated Holiday Packages</h3>
+                        <p>Handpicked domestic and international trips for a seamless experience.</p>
+                    </div>
+
+                    <div class="about-point reveal" data-anim="left" data-delay="0.5">
+                        <h3>Expert Travel Support</h3>
+                        <p>End-to-end assistance from planning to your safe return.</p>
+                    </div>
+
+                    <a href="contact.html" class="btn-book reveal" data-anim="left" data-delay="0.6">
+                        Contact Us <span class="btn-arrow">»→</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+        <!-- ================= TRAVEL BY REGION ================= -->
+        <section class="regions">
+
+            <!-- Heading -->
+            <div class="container regions-head">
+                <span class="regions-sub reveal" data-anim="up" data-delay="0.3">Best destinations</span>
+                <h2 class="regions-title reveal" data-anim="up" data-delay="0.4">Travel By Region</h2>
+                <p class="regions-text reveal" data-anim="up" data-delay="0.5">Tailor-made travel taken further</p>
+                <svg class="regions-icon reveal" data-anim="up" data-delay="0.6" viewBox="0 0 34 40" aria-hidden="true">
+                    <path d="M17 26C9 25 4 19 3 10c9 1 14 7 14 16z"/>
+                    <path d="M17 26c8-1 13-7 14-16-9 1-14 7-14 16z"/>
+                    <path d="M17 16c-3-4-3-9 0-14 3 5 3 10 0 14z"/>
+                    <path d="M17 38V18" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- 3 x 3 grid -->
+            <div class="regions-grid" data-anim="up">
+
+                <!-- Row 1 -->
+                <div class="region-cell region-photo photo-india" role="img" aria-label="India"></div>
+                
+                <div class="region-cell region-info">
+                    <h3>Incredible India</h3>
+                    <span class="region-offer">upto 20% OFF</span>
+                    <p>From royal palaces and historic landmarks to peaceful beaches and breathtaking mountains.</p>
+                    <a href="tours-01.html" class="btn-book btn-sm">View Tours <span class="btn-arrow">»→</span></a>
+                </div>
+                <div class="region-cell region-name region-india">
+                    <span class="region-word word-india">India</span>
+                </div>
+
+
+                <!-- Row 2 -->
+                <div class="region-cell region-photo photo-europe" role="img" aria-label="Europe"></div>
+
+                <div class="region-cell region-name region-europe">
+                    <span class="region-word word-europe">Europe</span>
+                </div>
+
+                <div class="region-cell region-info">
+                    <h3>Timeless Cities &amp; Cultural Heritage</h3>
+                    <span class="region-offer">upto 20% OFF</span>
+                    <p>Discover iconic architecture, charming towns, scenic landscapes and rich history.</p>
+                    <a href="tours-01.html" class="btn-book btn-sm">View Tours <span class="btn-arrow">»→</span></a>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="region-cell region-info">
+                    <h3>Vibrant Cultures &amp; Exotic Landscapes</h3>
+                    <span class="region-offer">upto 50% OFF</span>
+                    <p>Explore tropical islands, ancient temple, modern cities and diverse cultures.</p>
+                    <a href="tours-02.html" class="btn-book btn-sm">View Tours <span class="btn-arrow">»→</span></a>
+                </div>
+
+                <div class="region-cell region-photo photo-asia" role="img" aria-label="Asia"></div>
+
+                <div class="region-cell region-name region-asia">
+                    <span class="region-word word-asia">Asia</span>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="region-cell region-name region-america">
+                    <span class="region-word word-america">America</span>
+                </div>
+
+                <div class="region-cell region-info">
+                    <h3>Iconic Wonders &amp; Natural Beauty</h3>
+                    <span class="region-offer">upto 30% OFF</span>
+                    <p>Experience spectacular skylines, breathtaking national parks and remarkable landscapes.</p>
+                    <a href="tours-03.html" class="btn-book btn-sm">View Tours <span class="btn-arrow">»→</span></a>
+                </div>
+
+                <div class="region-cell region-photo photo-america" role="img" aria-label="America"></div>
+
+            </div>
+        </section>
+
+        <button class="scroll-top" aria-label="Back to top">↑</button>
+
+        <script src="assets/js/bizzmirth.js"></script>
     </body>
 </html>
