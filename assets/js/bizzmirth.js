@@ -18,6 +18,14 @@
    SCROLL REVEAL
 ===================================================== */
 (function () {
+    // Each region cell gets its own reveal (staggered per column),
+    // so the tall grid never waits on one big element.
+    document.querySelectorAll('.region-cell').forEach((cell, i) => {
+        cell.classList.add('reveal');
+        cell.dataset.anim = 'up';
+        cell.dataset.delay = ((i % 3) * 0.15).toFixed(2);
+    });
+
     const els = document.querySelectorAll('.reveal');
 
     els.forEach((el, i) => {
@@ -27,11 +35,14 @@
         el.style.setProperty('--delay', delay + 's');
     });
 
+    // Fallback: no IntersectionObserver support
     if (!('IntersectionObserver' in window)) {
         els.forEach(el => el.classList.add('in-view'));
         return;
     }
 
+    // Fires when an element's top edge is 60px inside the screen,
+    // no matter how tall the element is.
     const io = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -39,7 +50,7 @@
                 io.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.15 });
+    }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
 
     els.forEach(el => io.observe(el));
 })();
@@ -69,7 +80,7 @@
     const step = () => originals[0].offsetWidth + gap();
     const loopWidth = () => step() * originals.length;
 
-        // The card at the left edge is the "active" one
+    // The card at the left edge is the "active" one
     let ticking = false;
     let current = -1;
 

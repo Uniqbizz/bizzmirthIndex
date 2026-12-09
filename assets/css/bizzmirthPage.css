@@ -594,7 +594,311 @@ img {
     line-height: 1.6;
     color: #6b7280;
 }
+/* =====================================================
+   ABOUT (Plan Your Trip With Us)
+===================================================== */
+.about {
+    padding: 90px 0;
+    background: #faf9f6;
+}
 
+.about-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 575px) minmax(0, 1fr);
+    gap: 70px;
+    align-items: center;
+}
+
+/* ---------- Images ---------- */
+.about-images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    align-items: start;
+}
+
+.about-tall img,
+.about-img img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+/* tall image: arch on top, round bottom-left, square bottom-right */
+.about-tall img {
+    aspect-ratio: 293 / 594;
+    border-radius: 999px 999px 0 999px;
+}
+
+.about-side {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.about-img img {
+    aspect-ratio: 1 / 1;
+}
+
+.about-img-top img {
+    border-radius: 999px 999px 999px 0;
+}
+
+.about-img-bottom img {
+    border-radius: 0 0 999px 999px;
+}
+
+/* ---------- Text ---------- */
+.about-sub {
+    display: block;
+    margin-bottom: 22px;
+    font-family: "Caveat", cursive;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--orange);
+}
+
+.about-title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 64px;
+    line-height: 1.05;
+    color: #151c2c;
+    text-transform: capitalize;
+}
+
+.about-icon {
+    display: block;
+    width: 28px;
+    height: 34px;
+    margin: 36px 0 44px;
+    fill: #151c2c;
+    stroke: #151c2c;
+}
+
+.about-text {
+    max-width: 400px;
+    margin-bottom: 40px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #6b7280;
+}
+
+.about-point {
+    margin-bottom: 26px;
+}
+
+.about-point h3 {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 10px;
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 24px;
+    color: #151c2c;
+}
+
+/* orange dot */
+.about-point h3::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--orange);
+    transform: translateY(-50%);
+}
+
+.about-point p {
+    font-size: 16px;
+    color: #6b7280;
+}
+
+.about-content .btn-book {
+    margin-top: 14px;
+}
+/* =====================================================
+   TRAVEL BY REGION
+===================================================== */
+.regions {
+    /* ---- swap your images here (one place) ---- */
+    --img-india-photo:  url('../images/travel/TajMahal.webp');
+    --img-europe-photo:  url('../images/travel/H3-banner-14.jpg');
+    --img-asia-photo:    url('../images/travel/H3-banner-15.jpg');
+    --img-america-photo: url('../images/travel/H3-banner-16.jpg');
+
+    --img-india-word:   url('../images/travel/TajMahal.webp');
+    --img-europe-word:   url('../images/travel/H3-banner-14.jpg');
+    --img-asia-word:     url('../images/travel/H3-banner-15.jpg');
+    --img-america-word:  url('../images/travel/H3-banner-16.jpg');
+
+    --map-india:  url('../images/travel/IndiaMap.webp');
+    --map-europe:  url('../images/travel/H3-map-1.png');
+    --map-asia:    url('../images/travel/H3-map-2.png');
+    --map-america: url('../images/travel/H3-map-3.png');
+
+    background: #faf9f6;
+}
+
+/* ---------- Heading ---------- */
+.regions-head {
+    padding-top: 80px;
+    padding-bottom: 50px;
+    text-align: center;
+}
+
+.regions-sub {
+    display: block;
+    margin-bottom: 14px;
+    font-family: "Caveat", cursive;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--orange);
+}
+
+.regions-title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: clamp(34px, 5.4vw, 78px);
+    line-height: 1.1;
+    color: #151c2c;
+}
+
+.regions-text {
+    margin-top: 14px;
+    font-size: 15px;
+    color: #6b7280;
+}
+
+.regions-icon {
+    display: block;
+    width: 22px;
+    height: 27px;
+    margin: 22px auto 0;
+    fill: var(--orange);
+    stroke: var(--orange);
+}
+
+/* ---------- Grid ---------- */
+.regions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.region-cell {
+    position: relative;
+    min-height: 260px;
+    overflow: hidden;
+}
+
+/* ---------- Photo cells ---------- */
+.region-photo {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 0.6s ease;
+}
+
+.region-photo:hover {
+    transform: scale(1.04);
+    z-index: 1;
+}
+
+.photo-india  { background-image: var(--img-india-photo); }
+.photo-europe  { background-image: var(--img-europe-photo); }
+.photo-asia    { background-image: var(--img-asia-photo); }
+.photo-america { background-image: var(--img-america-photo); }
+
+/* ---------- Region name cells ---------- */
+.region-name {
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+}
+
+/* map shape behind the word */
+.region-name::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: auto 70%;
+}
+.region-india { background: #f1e3cf; }
+.region-europe  { background: #eae6de; }
+.region-asia    { background: var(--orange); }
+.region-america { background: #171d2b; }
+
+.region-india::before  { background-image: var(--map-india);  opacity: 1; }
+.region-europe::before  { background-image: var(--map-europe);  opacity: 1; }
+.region-asia::before    { background-image: var(--map-asia);    opacity: 0.4; }
+.region-america::before { background-image: var(--map-america); opacity: 0.18; }
+
+/* the word is filled with an image */
+.region-word {
+    font-family: var(--font-heading);
+    font-size: clamp(70px, 10vw, 90px);
+    line-height: 1;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: transparent;
+    background-size: cover;
+    background-position: center;
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.word-india  { background-image: var(--img-india-word); }
+.word-europe  { background-image: var(--img-europe-word); }
+.word-asia    { background-image: var(--img-asia-word); }
+.word-america { background-image: var(--img-america-word); }
+
+/* ---------- Text cells ---------- */
+.region-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(30px, 6vw, 120px) 8%;
+    background: #fff;
+}
+
+.region-info h3 {
+    margin-bottom: 10px;
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 1.15;
+    color: #151c2c;
+    text-transform: capitalize;
+}
+
+.region-offer {
+    margin-bottom: 14px;
+    font-size: clamp(14px, 1.25vw, 18px);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--orange);
+}
+
+.region-info p {
+    max-width: 340px;
+    margin-bottom: 20px;
+    font-size: clamp(14px, 1.1vw, 16px);
+    line-height: 1.6;
+    color: #6b7280;
+}
+
+/* small button variant */
+.btn-sm {
+    padding: 11px 26px;
+    gap: 12px;
+    font-size: 14px;
+}
 
 /* =====================================================
    ANIMATIONS
@@ -628,6 +932,13 @@ img {
 .reveal[data-anim="speed"].in-view {
     animation-name: speedIn;
     animation-duration: 0.9s;
+}
+.reveal[data-anim="left"].in-view {
+    animation-name: moveLeft;
+}
+
+.reveal[data-anim="down"].in-view {
+    animation-name: moveDown;
 }
 
 @keyframes slideDown {
@@ -697,7 +1008,27 @@ img {
     from { transform: translateX(0); }
     to   { transform: translateX(-50%); }  /* moves exactly one group = seamless */
 }
+@keyframes moveLeft {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
 
+@keyframes moveDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
 
 /* =====================================================
@@ -785,6 +1116,57 @@ img {
     .features-title {
         font-size: 34px;
     }
+    .about {
+        padding: 60px 0;
+    }
+
+    .about-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 50px;
+    }
+
+    .about-images {
+        max-width: 575px;
+    }
+
+    .about-title {
+        font-size: 48px;
+    }
+    .regions-head {
+        padding-top: 60px;
+        padding-bottom: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .regions-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .region-cell {
+        min-height: 400px;
+    }
+
+    .region-info {
+        padding: 40px 8%;
+    }
+
+    /* group each region as: name, photo, text */
+    .regions-grid > :nth-child(1)  { order: 2; }   /* India photo   */
+    .regions-grid > :nth-child(2)  { order: 3; }   /* India text    */
+    .regions-grid > :nth-child(3)  { order: 1; }   /* India name    */
+
+    .regions-grid > :nth-child(4)  { order: 5; }   /* Europe photo  */
+    .regions-grid > :nth-child(5)  { order: 4; }   /* Europe name   */
+    .regions-grid > :nth-child(6)  { order: 6; }   /* Europe text   */
+
+    .regions-grid > :nth-child(7)  { order: 9; }   /* Asia text     */
+    .regions-grid > :nth-child(8)  { order: 8; }   /* Asia photo    */
+    .regions-grid > :nth-child(9)  { order: 7; }   /* Asia name     */
+
+    .regions-grid > :nth-child(10) { order: 10; }  /* America name  */
+    .regions-grid > :nth-child(11) { order: 12; }  /* America text  */
+    .regions-grid > :nth-child(12) { order: 11; }  /* America photo */
 }
 
 @media (max-width: 600px) {
@@ -833,6 +1215,13 @@ img {
 
     .feature-card h3 {
         margin-bottom: 20px;
+    }
+    .about-title {
+        font-size: 38px;
+    }
+
+    .about-sub {
+        font-size: 24px;
     }
 }
 
