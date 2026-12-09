@@ -1097,6 +1097,163 @@ img {
 }
 
 /* =====================================================
+   PLAN YOUR HOLIDAY (CTA)
+===================================================== */
+.plan {
+    position: relative;
+    min-height: 570px;
+    overflow: hidden;
+    background: var(--beige);
+}
+
+/* ---------- Orange blobs ---------- */
+.plan-blob {
+    position: absolute;
+    z-index: 0;
+    height: auto;
+    pointer-events: none;
+}
+
+.blob-top    { top: 0;    right: 0; width: 355px; }
+.blob-left   { bottom: 0; left: 0;  width: 330px; }
+.blob-bottom { bottom: 0; right: 0; width: 522px; }
+
+.plan-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 640px minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    min-height: 570px;
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+/* ---------- Photos ---------- */
+.plan-photos {
+    position: relative;
+    width: 640px;
+    height: 470px;
+}
+
+.plan-photo {
+    position: absolute;
+    border: 12px solid #fff;
+    border-radius: 14px;
+    box-shadow: 0 14px 30px rgba(21, 28, 44, 0.15);
+    height: auto;
+}
+
+.photo-a {
+    top: 60px;
+    left: 100px;
+    width: 300px;
+    transform: rotate(6deg);
+    z-index: 1;
+}
+
+.photo-b {
+    top: 150px;
+    left: 300px;
+    width: 300px;
+    transform: rotate(-6deg);
+}
+
+.plan-stamp {
+    position: absolute;
+    z-index: 3;
+    top: 30px;
+    left: 325px;
+    width: 235px;
+    height: auto;
+}
+
+.plan-path {
+    position: absolute;
+    z-index: 0;
+    top: 170px;
+    left: 40px;
+    width: 880px;
+    height: auto;
+    max-width: none;
+}
+
+/* ---------- Text ---------- */
+.plan-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.plan-sub {
+    display: block;
+    margin-bottom: 14px;
+    font-family: "Caveat", cursive;
+    font-size: 26px;
+    line-height: 1;
+    text-transform: capitalize;
+    color: var(--orange);
+}
+
+.plan-title {
+    margin-bottom: 18px;
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: clamp(40px, 5.2vw, 50px);
+    line-height: 1.05;
+    text-wrap: balance;
+    color: #151c2c;
+}
+
+.plan-text {
+    margin-bottom: 28px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.plan-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.plan-phone {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 17px;
+    font-weight: 500;
+    color: #151c2c;
+}
+
+.plan-phone-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.3s;
+}
+
+.plan-phone:hover .plan-phone-icon {
+    transform: scale(1.12);
+}
+
+.plan-phone-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #151c2c;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =====================================================
    ANIMATIONS
 ===================================================== */
 /* Hidden until JS adds .in-view. fill-mode "backwards" keeps
@@ -1348,6 +1505,19 @@ img {
     .testimonials {
         padding-top: 60px;
     }
+    .plan-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        justify-items: center;
+    }
+
+    .plan-path {
+        display: none;
+    }
+
+    .blob-top    { width: 260px; }
+    .blob-left   { width: 240px; }
+    .blob-bottom { width: 380px; }
 }
 
 @media (max-width: 768px) {
@@ -1379,6 +1549,51 @@ img {
     .regions-grid > :nth-child(10) { order: 10; }  /* America name  */
     .regions-grid > :nth-child(11) { order: 12; }  /* America text  */
     .regions-grid > :nth-child(12) { order: 11; }  /* America photo */
+}
+
+@media (max-width: 700px) {
+    .plan {
+        min-height: 0;
+    }
+
+    .plan-inner {
+        min-height: 0;
+        gap: 10px;
+        padding-top: 50px;
+        padding-bottom: 60px;
+    }
+
+    /* the box now sizes itself from the photo inside it */
+    .plan-photos {
+        width: 100%;
+        max-width: 380px;
+        height: auto;
+        padding: 10px 0 44px;   /* room for the tilt, so nothing touches the text */
+    }
+
+    .photo-a {
+        position: relative;
+        top: auto;
+        left: auto;
+        display: block;
+        width: 86%;
+        margin: 0 auto;
+    }
+
+    .photo-b {
+        display: none;
+    }
+
+    .plan-stamp {
+        top: -6px;
+        left: auto;
+        right: -16px;
+        width: 200px;
+    }
+
+    .blob-top    { width: 180px; }
+    .blob-left   { width: 150px; }
+    .blob-bottom { width: 240px; }
 }
 
 @media (max-width: 600px) {
