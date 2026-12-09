@@ -28,10 +28,8 @@
 
     const els = document.querySelectorAll('.reveal');
 
-    els.forEach((el, i) => {
-        const delay = el.dataset.delay !== undefined
-            ? el.dataset.delay
-            : (i * 0.1).toFixed(1);
+    els.forEach(el => {
+        const delay = el.dataset.delay !== undefined ? el.dataset.delay : 0;
         el.style.setProperty('--delay', delay + 's');
     });
 
@@ -156,4 +154,89 @@
     btn.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+})();
+
+/* =====================================================
+   TESTIMONIAL SLIDER: AUTOPLAY + INFINITE LOOP
+===================================================== */
+(function () {
+    const slider = document.querySelector('.testi-slider');
+
+    if (!slider) return;
+
+    const originals = Array.from(slider.children);
+    const n = originals.length;
+
+    // 3 sets: [clones] [originals] [clones] so you can go either direction forever
+    const makeClones = () => originals.map(slide => {
+        const clone = slide.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        return clone;
+    });
+
+    makeClones().forEach(c => slider.insertBefore(c, slider.firstChild));
+    makeClones().forEach(c => slider.appendChild(c));
+
+    const DELAY = 4000;
+    const width = () => slider.clientWidth;
+
+    // jump without animation or snapping
+    const jumpTo = (left) => {
+        slider.style.scrollSnapType = 'none';
+        slider.scrollLeft = left;
+        slider.style.scrollSnapType = '';
+    };
+
+    // start on the real first slide (the middle set)
+    const init = () => jumpTo(n * width());
+    requestAnimationFrame(init);
+    window.addEventListener('load', init);
+
+    // when scrolling stops, silently move back into the middle set
+    let idleTimer = null;
+    const normalize = () => {
+        const idx = Math.round(slider.scrollLeft / width());
+        if (idx < n)            jumpTo((idx + n) * width());
+        else if (idx >= 2 * n)  jumpTo((idx - n) * width());
+    };
+
+    slider.addEventListener('scroll', () => {
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(normalize, 120);
+    });
+
+    // keep the position correct when the window is resized
+    window.addEventListener('resize', () => {
+        const idx = ((Math.round(slider.scrollLeft / width()) % n) + n) % n;
+        jumpTo((idx + n) * width());
+    });
+
+    // autoplay (skipped for reduced-motion users; swipe still loops)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let timer = null;
+
+    const stop = () => {
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+        }
+    };
+
+    const start = () => {
+        stop();
+        timer = setInterval(() => {
+            slider.scrollBy({ left: width(), behavior: 'smooth' });
+        }, DELAY);
+    };
+
+    slider.addEventListener('mouseenter', stop);
+    slider.addEventListener('mouseleave', start);
+    slider.addEventListener('touchstart', stop, { passive: true });
+    slider.addEventListener('touchend', () => setTimeout(start, 2000), { passive: true });
+    document.addEventListener('visibilitychange', () => {
+        document.hidden ? stop() : start();
+    });
+
+    start();
 })();
