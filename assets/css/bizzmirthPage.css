@@ -628,7 +628,7 @@ img {
 /* tall image: arch on top, round bottom-left, square bottom-right */
 .about-tall img {
     aspect-ratio: 293 / 594;
-    border-radius: 999px 999px 0 999px;
+    border-radius: 29px 99px 99px 29px;
 }
 
 .about-side {
@@ -642,11 +642,11 @@ img {
 }
 
 .about-img-top img {
-    border-radius: 999px 999px 999px 0;
+    border-radius: 499px 999px 999px 99px;
 }
 
 .about-img-bottom img {
-    border-radius: 0 0 999px 999px;
+    border-radius: 99px 999px 999px 499px;
 }
 
 /* ---------- Text ---------- */
