@@ -1,6 +1,7 @@
 :root {
     --orange: #ff7a00;
     --beige: #ece8df;
+    --dark: #161f2a;
     --font-heading: "Oranienbaum", Georgia, serif;
     --font-body: "Manrope", Arial, sans-serif;
 }
@@ -1254,6 +1255,132 @@ img {
 }
 
 /* =====================================================
+   FOOTER
+===================================================== */
+.footer {
+    background: var(--dark);
+    color: #fff;
+}
+
+/* ---------- Contact row ---------- */
+.footer-top {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    align-items: start;
+    padding: 110px 0 100px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.footer-center {
+    text-align: center;
+}
+
+.footer-right {
+    text-align: right;
+}
+
+.footer-label {
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+.footer-big {
+    font-family: var(--font-heading);
+    font-style: normal;
+    font-weight: 400;
+    font-size: clamp(25px, 0.1vw, 25px);
+    line-height: 1.15;
+    letter-spacing: 0.3px;
+    transition: color 0.25s;
+}
+
+.footer-address {
+    font-size: clamp(25px, 0.1vw, 30px);
+}
+
+a.footer-big:hover {
+    color: var(--orange);
+}
+
+/* ---------- Divider ---------- */
+.footer-line {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ---------- Bottom row ---------- */
+.footer-bottom {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: center;
+    padding: 42px 0 90px;
+    font-size: 17px;
+}
+
+.footer-legal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 26px;
+}
+
+.footer-legal a {
+    position: relative;
+    transition: color 0.25s;
+}
+
+.footer-legal a:hover {
+    color: var(--orange);
+}
+
+/* thin vertical separator between the two legal items */
+.footer-legal a::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -14px;
+    width: 1px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-50%);
+}
+
+.footer-social {
+    display: flex;
+    justify-content: flex-end;
+    gap: 22px;
+}
+
+.footer-social a {
+    display: grid;
+    place-items: center;
+    transition: color 0.25s, transform 0.25s;
+}
+
+.footer-social a:hover {
+    color: var(--orange);
+    transform: translateY(-3px);
+}
+
+.footer-social svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =====================================================
    ANIMATIONS
 ===================================================== */
 /* Hidden until JS adds .in-view. fill-mode "backwards" keeps
@@ -1518,6 +1645,19 @@ img {
     .blob-top    { width: 260px; }
     .blob-left   { width: 240px; }
     .blob-bottom { width: 380px; }
+        
+    .footer-top {
+        padding: 70px 0 60px;
+    }
+
+    .footer-bottom {
+        padding: 32px 0 70px;
+        font-size: 15px;
+    }
+
+    .footer-label {
+        font-size: 15px;
+    }
 }
 
 @media (max-width: 768px) {
@@ -1549,6 +1689,28 @@ img {
     .regions-grid > :nth-child(10) { order: 10; }  /* America name  */
     .regions-grid > :nth-child(11) { order: 12; }  /* America text  */
     .regions-grid > :nth-child(12) { order: 11; }  /* America photo */
+
+    .footer-top,
+    .footer-bottom {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
+        justify-items: center;
+    }
+
+    .footer-left,
+    .footer-center,
+    .footer-right {
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-col {
+        gap: 14px;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
 }
 
 @media (max-width: 700px) {
