@@ -218,8 +218,8 @@
     gap: 14px; 
 }
 .post-tags > span { 
-    font-size: 18px; 
-    color: #6b7280; 
+    font-size: 15px; 
+    color: #000; 
 }
 .tag-list { 
     display: flex; 
@@ -227,7 +227,7 @@
     gap: 10px; 
 }
 .tag-list a { 
-    padding: 9px 26px; 
+    padding: 6px 18px; 
     border: 1px solid #d9d5cc; 
     border-radius: 50px; 
     font-size: 15px; 
@@ -300,6 +300,11 @@
     gap: 25px; 
     padding: 30px 0; 
     border-bottom: 1px solid #e6e3dc; 
+}
+.comment-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 100%;
 }
 .comment-list > .comment:first-child { 
     padding-top: 0; 
@@ -645,6 +650,12 @@
     font-size: 16px; 
     color: #6b7280; 
 }
+.footer .container {
+    margin: 0px 50px;
+}
+.footer-col {
+    text-align: center;
+}
 
 /* =====================================================
    RESPONSIVE
@@ -659,6 +670,9 @@
     }
     .sidebar { 
         position: static; 
+    }
+    .tag-list a {
+        font-size: 12px;
     }
 }
 
