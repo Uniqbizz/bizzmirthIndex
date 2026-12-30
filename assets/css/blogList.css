@@ -109,7 +109,7 @@
 .blog-card-title {
     margin: 0 0 30px;
     font-family: var(--font-heading);
-    font-weight: 400;
+    font-weight: 800;
     font-size: clamp(30px, 2vw, 36px);
     line-height: 1.12;
     overflow-wrap: break-word;
